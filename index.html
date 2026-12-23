@@ -1,65 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deep Time Publisher — publish your videos to TikTok with review</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#14161a;background:#fafafa}
+header,footer{background:#0d1020;color:#fff;padding:16px 24px}header a,footer a{color:#fff;text-decoration:none;margin-right:18px}
+header .brand{font-weight:700;font-size:20px}.badge{background:#ffb020;color:#14161a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;display:none}
+main{max-width:860px;margin:0 auto;padding:28px 24px 48px;line-height:1.55}h1{font-size:32px;line-height:1.2}
+.btn{display:inline-block;background:#fe2c55;color:#fff;border:0;border-radius:8px;padding:13px 22px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.muted{color:#5a5f6a;font-size:14px}
+</style>
 </head>
 <body>
-<header>
-<h1>Deep Time Publisher</h1>
-<p>A publishing workspace for TikTok creators. Sign in with TikTok, review your
-finished video, caption, privacy level, and interaction settings, then publish it
-directly or send it to your inbox drafts for a final check in the TikTok app.</p>
-<p><a href="callback.html">Sign in with TikTok to get started</a></p>
-</header>
-
+<header><a class="brand" href="index.html">Deep Time Publisher</a> <span class="badge" id="mode-badge">Sandbox environment</span>
+<nav style="margin-top:8px"><a href="index.html">Home</a><a href="workspace.html">Workspace</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></header>
 <main>
+<h1>Deep Time Publisher — publish your videos to TikTok with review</h1>
+<p class="muted">Website: https://mdwnatrby-star.github.io/deep-time-publisher/index.html</p>
 <h2>Who it is for</h2>
-<p>Deep Time Publisher is for creators who prepare their videos outside the TikTok app
-— editors, educators, and media teams — and want a careful review step before anything
-goes public. It is operated by Deep Time, a media brand publishing original short-form
-videos as <a href="https://www.tiktok.com/@deeptimescale">@deeptimescale</a>, and the
-same workspace is offered to other creators.</p>
-
+<p>Deep Time Publisher is for creators who prepare their videos outside the TikTok app — editors, educators, and media teams — and want a careful review step before anything goes public. It is operated by Deep Time, a media brand publishing original short-form videos as <a href="https://www.tiktok.com/@deeptimescale">@deeptimescale</a>, and the same workspace is offered to other creators.</p>
+<p><a class="btn" href="https://qjyymcweyofismqxcoof.supabase.co/functions/v1/app/auth/start?return=https%3A%2F%2Fmdwnatrby-star.github.io%2Fdeep-time-publisher%2Fworkspace.html">Sign in with TikTok</a></p>
 <h2>How it works</h2>
 <ol>
-<li><strong>Sign in with TikTok.</strong> You authorize Deep Time Publisher through
-TikTok's official Login Kit. We see only your basic profile information so the
-workspace can show which account you are publishing to.</li>
-<li><strong>Review your video.</strong> You check the finished video and its caption,
-then choose the privacy level yourself — public, friends, or private. There is no
-default privacy level; nothing is preselected for you.</li>
-<li><strong>Choose interaction settings.</strong> You decide whether comments, Duet,
-and Stitch are allowed on the post.</li>
-<li><strong>Publish or draft.</strong> Publish directly to your TikTok account through
-the Content Posting API, or send the video to your inbox drafts and finish in the
-TikTok app. Nothing is posted until you press publish.</li>
+<li><strong>Sign in with TikTok.</strong> You authorize Deep Time Publisher through TikTok's official Login Kit. We see only your basic profile information so the workspace can show which account you are publishing to.</li>
+<li><strong>Review your video.</strong> You check the finished video and its caption, then choose the privacy level yourself — public, friends, or private. There is no default privacy level; nothing is preselected for you.</li>
+<li><strong>Choose interaction settings.</strong> You decide whether comments, Duet, and Stitch are allowed on the post, and you declare any commercial content.</li>
+<li><strong>Publish or draft.</strong> Publish directly to your TikTok account through the Content Posting API, or send the video to your inbox drafts and finish in the TikTok app. Nothing is posted until you press publish.</li>
 </ol>
-
 <h2>How we use TikTok for Developers products</h2>
 <ul>
-<li><strong>Login Kit (user.info.basic):</strong> identifies your TikTok account after
-you sign in, so the workspace can confirm where your video will be published.</li>
-<li><strong>Content Posting API — Direct Post (video.publish):</strong> publishes the
-video you reviewed, with the caption, privacy level, and interaction settings you
-chose.</li>
-<li><strong>Content Posting API — Upload (video.upload):</strong> sends your reviewed
-video to your TikTok inbox drafts when you prefer to finish posting in the app.</li>
+<li><strong>Login Kit (user.info.basic):</strong> identifies your TikTok account after you sign in, so the workspace can confirm where your video will be published.</li>
+<li><strong>Content Posting API — Direct Post (video.publish):</strong> publishes the video you reviewed, with the caption, privacy level, and interaction settings you chose.</li>
+<li><strong>Content Posting API — Upload (video.upload):</strong> sends your reviewed video to your TikTok inbox drafts when you prefer to finish posting in the app.</li>
 </ul>
-
 <h2>Your control</h2>
-<p>You can revoke Deep Time Publisher's access at any time in TikTok's settings
-(Settings → Security → Apps and websites). We never post without your review, never
-change your chosen privacy level, and never access other creators' data.</p>
-
-<h2>Contact</h2>
-<p>Questions or support: message us on TikTok at
-<a href="https://www.tiktok.com/@deeptimescale">@deeptimescale</a>.</p>
+<p>You can revoke Deep Time Publisher's access at any time in TikTok's settings (Settings → Security → Apps and websites). We never post without your review, never change your chosen privacy level, and never access other creators' data.</p>
+<p><a class="btn" href="https://qjyymcweyofismqxcoof.supabase.co/functions/v1/app/auth/start?return=https%3A%2F%2Fmdwnatrby-star.github.io%2Fdeep-time-publisher%2Fworkspace.html">Sign in with TikTok</a></p>
 </main>
-
-<footer>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
-</footer>
+<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><span>Operated by Deep Time. Contact: message <a href="https://www.tiktok.com/@deeptimescale">@deeptimescale</a> on TikTok.</span></footer>
+<script>
+fetch("https://qjyymcweyofismqxcoof.supabase.co/functions/v1/app/healthz").then(r=>r.json()).then(d=>{
+  if(d.mode==="sandbox")document.getElementById("mode-badge").style.display="inline-block";
+}).catch(()=>{});
+</script>
 </body>
 </html>
