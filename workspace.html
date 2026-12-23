@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator workspace — Deep Time Publisher</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#14161a;background:#fafafa}
+header,footer{background:#0d1020;color:#fff;padding:16px 24px}header a,footer a{color:#fff;text-decoration:none;margin-right:18px}
+header .brand{font-weight:700;font-size:20px}.badge{background:#ffb020;color:#14161a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;display:none}
+main{max-width:860px;margin:0 auto;padding:28px 24px 48px;line-height:1.55}h1{font-size:32px;line-height:1.2}
+.btn{display:inline-block;background:#fe2c55;color:#fff;border:0;border-radius:8px;padding:13px 22px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.secondary{background:#14161a}.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:20px;margin:18px 0}
+label{display:block;font-weight:600;margin:16px 0 6px}textarea,select{width:100%;padding:10px;border:1px solid #c9ccd4;border-radius:8px;font-size:16px;box-sizing:border-box}
+.check{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:10px 0}.check input{margin-top:4px}
+.profile{display:flex;gap:16px;align-items:center}.profile img{width:72px;height:72px;border-radius:50%}
+.muted{color:#5a5f6a;font-size:14px}#status{white-space:pre-wrap;background:#0d1020;color:#d7ffd7;border-radius:8px;padding:14px;display:none}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Deep Time Publisher</a> <span class="badge" id="mode-badge">Sandbox environment</span>
+<nav style="margin-top:8px"><a href="index.html">Home</a><a href="workspace.html">Workspace</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></header>
+<main>
+<h1>Creator workspace</h1>
+<p class="muted">Website: https://mdwnatrby-star.github.io/deep-time-publisher/workspace.html</p>
+<div id="signed-out" class="card" style="display:none">
+<p>You are not signed in yet.</p>
+<p><a class="btn" href="https://qjyymcweyofismqxcoof.supabase.co/functions/v1/app/auth/start?return=https%3A%2F%2Fmdwnatrby-star.github.io%2Fdeep-time-publisher%2Fworkspace.html">Sign in with TikTok</a></p>
+</div>
+<div id="signed-in" style="display:none">
+<div class="card profile">
+<img id="avatar" alt="TikTok avatar" style="display:none">
+<div>
+<div id="display-name" style="font-size:22px;font-weight:700"></div>
+<div id="username"></div>
+<div class="muted">Signed in with TikTok. This is the account your video will be published to.</div>
+</div>
+</div>
+<form id="post-form" class="card">
+<h2>Review and publish your video</h2>
+<label for="video">Video file (MP4, up to 100 MB)</label>
+<input id="video" name="video" type="file" accept="video/mp4,video/quicktime,video/webm" required>
+<label for="caption">Caption</label>
+<textarea id="caption" name="caption" rows="3" maxlength="2200" placeholder="Write your caption"></textarea>
+<label for="privacy">Privacy level (you must choose — no default)</label>
+<select id="privacy" name="privacy" required><option value="" selected>Choose privacy level…</option></select>
+<label>Interaction settings</label>
+<label class="check"><input type="checkbox" name="allow_comment" id="allow-comment"> Allow comments</label>
+<label class="check"><input type="checkbox" name="allow_duet" id="allow-duet"> Allow Duet</label>
+<label class="check"><input type="checkbox" name="allow_stitch" id="allow-stitch"> Allow Stitch</label>
+<label>Commercial content disclosure</label>
+<label class="check"><input type="checkbox" name="brand_organic"> This video promotes my own brand or business</label>
+<label class="check"><input type="checkbox" name="brand_content"> This video promotes another brand or a third party (branded content)</label>
+<label class="check"><input type="checkbox" name="music_confirmed" required> By posting, I agree to TikTok's Music Usage Confirmation and confirm I have the rights to the audio in this video.</label>
+<p><button class="btn" type="submit" name="mode" value="direct">Publish directly to TikTok</button>
+<button class="btn secondary" type="submit" name="mode" value="draft">Send to TikTok inbox drafts</button></p>
+<div id="status"></div>
+</form>
+<p><button class="btn secondary" id="sign-out" type="button">Sign out</button></p>
+</div>
+</main>
+<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><span>Operated by Deep Time. Contact: message <a href="https://www.tiktok.com/@deeptimescale">@deeptimescale</a> on TikTok.</span></footer>
+<script>
+const API = "https://qjyymcweyofismqxcoof.supabase.co/functions/v1/app";
+if (location.hash.startsWith("#session=")) {
+  localStorage.setItem("dtp_session", decodeURIComponent(location.hash.slice("#session=".length)));
+  history.replaceState(null, "", location.pathname);
+}
+const session = localStorage.getItem("dtp_session");
+const authHeaders = session ? { "Authorization": "Bearer " + session } : {};
+async function loadMe() {
+  if (!session) { document.getElementById("signed-out").style.display = "block"; return; }
+  const r = await fetch(API + "/api/me", { headers: authHeaders });
+  if (!r.ok) { document.getElementById("signed-out").style.display = "block"; return; }
+  const d = await r.json();
+  if (d.mode === "sandbox") document.getElementById("mode-badge").style.display = "inline-block";
+  document.getElementById("signed-in").style.display = "block";
+  document.getElementById("display-name").textContent = d.user.display_name || d.creator.creator_nickname || "";
+  document.getElementById("username").textContent = "@" + (d.creator.creator_username || "");
+  if (d.user.avatar_url) { const img = document.getElementById("avatar"); img.src = d.user.avatar_url; img.style.display = "block"; }
+  const sel = document.getElementById("privacy");
+  (d.creator.privacy_level_options || ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"]).forEach(p => {
+    const o = document.createElement("option"); o.value = p; o.textContent = p.replaceAll("_", " ").toLowerCase(); sel.appendChild(o);
+  });
+  if (d.creator.comment_disabled) document.getElementById("allow-comment").disabled = true;
+  if (d.creator.duet_disabled) document.getElementById("allow-duet").disabled = true;
+  if (d.creator.stitch_disabled) document.getElementById("allow-stitch").disabled = true;
+}
+loadMe();
+document.getElementById("sign-out").addEventListener("click", () => { localStorage.removeItem("dtp_session"); location.reload(); });
+const form = document.getElementById("post-form"), box = document.getElementById("status");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(form); fd.set("mode", e.submitter.value);
+  box.style.display = "block"; box.textContent = "Uploading to TikTok…";
+  try {
+    const r = await fetch(API + "/api/post", { method: "POST", headers: authHeaders, body: fd });
+    const d = await r.json();
+    if (!r.ok) { box.textContent = "Error: " + JSON.stringify(d); return; }
+    box.textContent = "Sent to TikTok. Publish ID: " + d.publish_id + "\nChecking status…";
+    for (let i = 0; i < 30; i++) {
+      await new Promise(s => setTimeout(s, 3000));
+      const sr = await fetch(API + "/api/status?publish_id=" + encodeURIComponent(d.publish_id), { headers: authHeaders });
+      const sd = await sr.json();
+      box.textContent = "Publish ID: " + d.publish_id + "\nStatus: " + JSON.stringify(sd);
+      const st = sd.data && sd.data.status;
+      if (st === "PUBLISH_COMPLETE" || st === "SEND_TO_USER_INBOX" || st === "FAILED") break;
+    }
+  } catch (err) { box.textContent = "Error: " + err.message; }
+});
+</script>
+</body>
+</html>
